@@ -101,7 +101,9 @@ class RCONClient:
 # ========== ЗАМЕТКИ ==========
 class NotesManager:
     def __init__(self):
-        self.file = Path("data/notes.json")
+        # DATA_DIR можно переопределить на постоянный volume при деплое
+        self.file = Path(os.getenv("DATA_DIR", "data")) / "notes.json"
+        self.file.parent.mkdir(parents=True, exist_ok=True)
         self.notes = {}
         self.load()
     
